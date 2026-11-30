@@ -78,6 +78,69 @@
         "essential": true
       },
       {
+        "name": "DB_CONNECTION_TIMEOUT",
+        "value": "30000",
+        "description": "Maximum time in milliseconds a caller waits for a connection from the Hikari pool",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "DB_IDLE_TIMEOUT",
+        "value": "600000",
+        "description": "Maximum time in milliseconds an idle connection stays in the Hikari pool before it is retired",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "DB_KEEPALIVE_TIME",
+        "value": "0",
+        "description": "Interval in milliseconds at which Hikari pings idle connections to keep them alive; 0 disables keepalive",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "DB_MAX_LIFETIME",
+        "value": "1800000",
+        "description": "Maximum lifetime in milliseconds of a pooled connection; connections are retired before this age so they are re-established after database restarts",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "DB_VALIDATION_TIMEOUT",
+        "value": "5000",
+        "description": "Maximum time in milliseconds Hikari waits for a connection validation check",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "DB_MAXPOOLSIZE",
+        "value": "10",
+        "description": "Maximum number of connections in the Hikari pool",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "DB_MINIMUM_IDLE",
+        "value": "10",
+        "description": "Minimum number of idle connections Hikari keeps in the pool",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "DB_INITIALIZATION_FAIL_TIMEOUT",
+        "value": "30000",
+        "description": "Time in milliseconds Hikari waits for the first database connection at startup before failing the pool initialization",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "DB_LEAK_DETECTION_THRESHOLD",
+        "value": "60000",
+        "description": "Time in milliseconds after which Hikari logs a warning for a connection that is not returned to the pool",
+        "type": "DB",
+        "essential": false
+      },
+      {
         "name": "KAFKA_HOST",
         "value": null,
         "description": "Kafka broker host. Used to publish module discovery events",
