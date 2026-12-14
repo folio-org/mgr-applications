@@ -26,6 +26,7 @@
 * Publish module descriptor to Module Descriptor Registry (MGRAPPS-137)
 * Remove references to usage regular keyword using tenant keyword for applications scope (EUREKA-938)
 * Handle brief connectivity interruptions during Postgres reboots (EUREKA-935)
+* Add `coreEntitlement` application descriptor property (boolean, default `false`) to the application descriptor schema (EUREKA-941)
 
 ---
 
