@@ -233,6 +233,43 @@ class ApplicationIT extends BaseIntegrationTest {
   }
 
   @Test
+  void create_positive_coreEntitlementPersisted() throws Exception {
+    var descriptor = """
+      {"name": "app-core", "version": "1.0.0", "coreEntitlement": true}
+      """;
+
+    mockMvc.perform(post("/applications")
+        .content(descriptor)
+        .header(TOKEN, generateAccessToken(keycloakProperties))
+        .contentType(APPLICATION_JSON))
+      .andExpect(status().isCreated())
+      .andExpect(jsonPath("$.coreEntitlement", is(true)));
+
+    mockMvc.perform(get("/applications/{id}", "app-core-1.0.0")
+        .header(TOKEN, generateAccessToken(keycloakProperties)))
+      .andExpect(status().isOk())
+      .andExpect(jsonPath("$.coreEntitlement", is(true)));
+  }
+
+  @Test
+  void create_positive_coreEntitlementDefaultsToFalseWhenAbsent() throws Exception {
+    var descriptor = """
+      {"name": "app-regular", "version": "1.0.0"}
+      """;
+
+    mockMvc.perform(post("/applications")
+        .content(descriptor)
+        .header(TOKEN, generateAccessToken(keycloakProperties))
+        .contentType(APPLICATION_JSON))
+      .andExpect(status().isCreated());
+
+    mockMvc.perform(get("/applications/{id}", "app-regular-1.0.0")
+        .header(TOKEN, generateAccessToken(keycloakProperties)))
+      .andExpect(status().isOk())
+      .andExpect(jsonPath("$.coreEntitlement", is(false)));
+  }
+
+  @Test
   void create_negative_virtualApplicationInvalidScope() throws Exception {
     var virtualApplication = "{\"name\": \"app-kafka\", \"version\": \"3.5.1\", \"scope\": \"global\"}";
 
