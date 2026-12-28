@@ -19,6 +19,11 @@
       "type": "string",
       "enum": [ "tenant", "platform" ]
     },
+    "coreEntitlement": {
+      "description": "Marks an application whose tenant APIs must run before system-user, capability and timer events are published during entitlement. Defaults to false",
+      "type": "boolean",
+      "default": false
+    },
     "metadata" : {
       "$ref" : "common/metadata.json",
       "readonly" : true

@@ -259,6 +259,53 @@ class ApplicationControllerTest {
   }
 
   @Test
+  void create_positive_coreEntitlementDefaultsToFalse() throws Exception {
+    var applicationDescriptor = applicationDescriptor();
+    when(applicationService.create(applicationDescriptor, OKAPI_AUTH_TOKEN, true)).thenReturn(applicationDescriptor);
+    when(jsonWebTokenParser.parse(OKAPI_AUTH_TOKEN)).thenReturn(jsonWebToken);
+    when(jsonWebToken.getIssuer()).thenReturn(TOKEN_ISSUER);
+    when(jsonWebToken.getSubject()).thenReturn(TOKEN_SUB);
+
+    mockMvc.perform(post("/applications")
+        .content(asJsonString(applicationDescriptor))
+        .contentType(APPLICATION_JSON)
+        .header(OkapiHeaders.TOKEN, OKAPI_AUTH_TOKEN))
+      .andExpect(status().isCreated())
+      .andExpect(jsonPath("$.coreEntitlement", is(false)));
+  }
+
+  @Test
+  void create_positive_coreEntitlementTrue() throws Exception {
+    var applicationDescriptor = applicationDescriptor().coreEntitlement(true);
+    when(applicationService.create(applicationDescriptor, OKAPI_AUTH_TOKEN, true)).thenReturn(applicationDescriptor);
+    when(jsonWebTokenParser.parse(OKAPI_AUTH_TOKEN)).thenReturn(jsonWebToken);
+    when(jsonWebToken.getIssuer()).thenReturn(TOKEN_ISSUER);
+    when(jsonWebToken.getSubject()).thenReturn(TOKEN_SUB);
+
+    mockMvc.perform(post("/applications")
+        .content(asJsonString(applicationDescriptor))
+        .contentType(APPLICATION_JSON)
+        .header(OkapiHeaders.TOKEN, OKAPI_AUTH_TOKEN))
+      .andExpect(status().isCreated())
+      .andExpect(jsonPath("$.coreEntitlement", is(true)));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"\"yes\"", "[]", "{}", "1.5"})
+  void create_negative_coreEntitlementNotBoolean(String value) throws Exception {
+    when(jsonWebTokenParser.parse(OKAPI_AUTH_TOKEN)).thenReturn(jsonWebToken);
+    when(jsonWebToken.getIssuer()).thenReturn(TOKEN_ISSUER);
+    when(jsonWebToken.getSubject()).thenReturn(TOKEN_SUB);
+
+    var body = "{\"name\":\"test\",\"version\":\"1.0.0\",\"coreEntitlement\":" + value + "}";
+    mockMvc.perform(post("/applications")
+        .content(body)
+        .contentType(APPLICATION_JSON)
+        .header(OkapiHeaders.TOKEN, OKAPI_AUTH_TOKEN))
+      .andExpect(status().isBadRequest());
+  }
+
+  @Test
   void create_negative() throws Exception {
     when(jsonWebTokenParser.parse(OKAPI_AUTH_TOKEN)).thenReturn(jsonWebToken);
     when(jsonWebToken.getIssuer()).thenReturn(TOKEN_ISSUER);
