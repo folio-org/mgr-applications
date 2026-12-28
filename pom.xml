@@ -50,14 +50,14 @@
     <!-- Test dependencies versions -->
     <mockito.version>5.25.0</mockito.version>
     <testcontainer.version>2.0.5</testcontainer.version>
-    <awaitility.version>4.4.0</awaitility.version>
+    <awaitility.version>4.4.1</awaitility.version>
     <instancio.version>6.2.2</instancio.version>
 
     <!-- Plugins versions -->
     <maven-checkstyle.version>14.5.0</maven-checkstyle.version>
     <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
     <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
-    <openapi-generator.version>7.28.0</openapi-generator.version>
+    <openapi-generator.version>7.29.0</openapi-generator.version>
 
     <sonar.exclusions>
       <!--
